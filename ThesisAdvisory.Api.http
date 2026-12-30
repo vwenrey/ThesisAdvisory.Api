@@ -1,0 +1,46 @@
+@baseUrl = https://localhost:7106
+
+###
+GET {{baseUrl}}/api/projects
+
+###
+GET {{baseUrl}}/api/projects/03135032-07d6-47ed-9f8e-339eba390286
+
+###
+GET {{baseUrl}}/api/projects/99999999-9999-9999-9999-999999999999
+
+###
+POST {{baseUrl}}/api/projects
+Content-Type: application/json
+
+{
+  "title": "Akademik Tez Danismanlik Sistemi",
+  "summary": "Ogrenci ve danisman sureclerinin takibi",
+  "advisorId": "22222222-2222-2222-2222-222222222222"
+}
+
+###
+PATCH {{baseUrl}}/api/projects/03135032-07d6-47ed-9f8e-339eba390286/status
+Content-Type: application/json
+
+{
+  "status": "InReview"
+}
+
+###
+POST {{baseUrl}}/api/projects/03135032-07d6-47ed-9f8e-339eba390286/milestones
+Content-Type: application/json
+
+{
+  "stageName": "Literatur Taramasi",
+  "progressNote": "Ilk 25 makale ozetlendi."
+}
+
+###
+PUT {{baseUrl}}/api/projects/03135032-07d6-47ed-9f8e-339eba390286/milestones/a07df774-00c3-46c1-8354-0ec1b35d83a6/review
+Content-Type: application/json
+
+{
+  "status": "Approved",
+  "advisorFeedback": "Kaynakca yeterli."
+}
